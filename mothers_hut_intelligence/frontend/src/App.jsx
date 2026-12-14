@@ -3,6 +3,7 @@ import TopHeader from './components/TopHeader'
 import SidebarDrawer from './components/SidebarDrawer'
 import MealVerifier from './components/MealVerifier'
 import RestaurantOverview from './components/RestaurantOverview'
+import { apiUrl } from './api'
 
 export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -12,7 +13,7 @@ export default function App() {
 
   const fetchOverview = async () => {
     try {
-      const res = await fetch('/api/overview')
+      const res = await fetch(apiUrl('/api/overview'))
       if (res.ok) {
         const data = await res.json()
         setOverviewData(data)
@@ -29,7 +30,7 @@ export default function App() {
 
   const handleResolveAlert = async (alertId) => {
     try {
-      const res = await fetch(`/api/alerts/${alertId}/resolve`, {
+      const res = await fetch(apiUrl(`/api/alerts/${alertId}/resolve`), {
         method: 'POST',
       })
       if (res.ok) {

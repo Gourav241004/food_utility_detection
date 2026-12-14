@@ -16,6 +16,7 @@ import {
   StopCircle,
   ScanLine,
 } from 'lucide-react'
+import { apiUrl } from '../api'
 
 const SATISFACTION_BADGE = {
   satisfied: {
@@ -120,7 +121,7 @@ export default function MealVerifier({ onScanComplete }) {
         setLoading(true)
         try {
           const res = await fetch(
-            `/api/analyze/image?record_metrics=${recordMetrics}`,
+            apiUrl(`/api/analyze/image?record_metrics=${recordMetrics}`),
             {
               method: 'POST',
               body: formData,
@@ -151,7 +152,7 @@ export default function MealVerifier({ onScanComplete }) {
     formData.append('file', file)
 
     try {
-      const res = await fetch('/api/analyze/image?record_metrics=true', {
+      const res = await fetch(apiUrl('/api/analyze/image?record_metrics=true'), {
         method: 'POST',
         body: formData,
       })
@@ -176,7 +177,7 @@ export default function MealVerifier({ onScanComplete }) {
     formData.append('file', file)
 
     try {
-      const res = await fetch('/api/analyze/video', {
+      const res = await fetch(apiUrl('/api/analyze/video'), {
         method: 'POST',
         body: formData,
       })
@@ -196,7 +197,7 @@ export default function MealVerifier({ onScanComplete }) {
     setPreviewUrl(null)
     setLoading(true)
     try {
-      const res = await fetch('/api/analyze/scenario', {
+      const res = await fetch(apiUrl('/api/analyze/scenario'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ scenario }),

@@ -15,7 +15,7 @@ app = FastAPI(title="Mother's Hut Intelligence API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -103,8 +103,8 @@ def update_dashboard_from_scan(summary: Dict[str, Any], plates: List[Dict[str, A
 
 @app.get("/api/health")
 def health_check() -> Dict[str, Any]:
-    key_present = bool(os.getenv("GEMINI_API_KEY"))
-    return {"status": "online", "gemini_configured": key_present}
+    key_present = bool(os.getenv("GROQ_API_KEY"))
+    return {"status": "online", "groq_configured": key_present}
 
 
 @app.get("/api/overview")

@@ -3,11 +3,12 @@ import TopHeader from './components/TopHeader'
 import SidebarDrawer from './components/SidebarDrawer'
 import MealVerifier from './components/MealVerifier'
 import RestaurantOverview from './components/RestaurantOverview'
+import WelcomePage from './components/WelcomePage'
 import { apiUrl } from './api'
 
 export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [activeTab, setActiveTab] = useState('verifier') // 'verifier' | 'overview'
+  const [activeTab, setActiveTab] = useState('welcome')
   const [visionOnline, setVisionOnline] = useState(true)
   const [overviewData, setOverviewData] = useState(null)
 
@@ -42,12 +43,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#2A181A]">
-      <TopHeader
-        onOpenMenu={() => setDrawerOpen(true)}
-        visionOnline={visionOnline}
-      />
-
+    <div className="min-h-screen bg-[#FAF7F2] text-[#2A181A] lg:flex">
       <SidebarDrawer
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
@@ -55,17 +51,30 @@ export default function App() {
         onSelectTab={(tab) => setActiveTab(tab)}
       />
 
-      <main>
-        {activeTab === 'verifier' ? (
-          <MealVerifier onScanComplete={fetchOverview} />
-        ) : (
-          <RestaurantOverview
-            data={overviewData}
-            onResolveAlert={handleResolveAlert}
-            onLaunchVerifier={() => setActiveTab('verifier')}
-          />
-        )}
-      </main>
+      <div className="min-w-0 flex-1">
+        <TopHeader
+          onOpenMenu={() => setDrawerOpen(true)}
+          visionOnline={visionOnline}
+        />
+
+        <main>
+          {activeTab === 'welcome' ? (
+            <WelcomePage
+              data={overviewData}
+              onLaunchVerifier={() => setActiveTab('verifier')}
+              onOpenOverview={() => setActiveTab('overview')}
+            />
+          ) : activeTab === 'verifier' ? (
+            <MealVerifier onScanComplete={fetchOverview} />
+          ) : (
+            <RestaurantOverview
+              data={overviewData}
+              onResolveAlert={handleResolveAlert}
+              onLaunchVerifier={() => setActiveTab('verifier')}
+            />
+          )}
+        </main>
+      </div>
     </div>
   )
 }

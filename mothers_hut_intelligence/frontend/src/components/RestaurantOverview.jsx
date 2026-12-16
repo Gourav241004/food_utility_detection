@@ -8,8 +8,8 @@ import {
   AlertTriangle,
   Check,
   ArrowRight,
-  Sparkles,
   Clock,
+  Sparkles,
 } from 'lucide-react'
 
 export default function RestaurantOverview({ data, onResolveAlert, onLaunchVerifier }) {
@@ -26,7 +26,6 @@ export default function RestaurantOverview({ data, onResolveAlert, onLaunchVerif
 
   return (
     <div className="w-full px-4 sm:px-6 py-8">
-      {/* Page Title matching Screenshot 2026-11-21 195140 */}
       <div className="mb-7">
         <h1 className="font-serif text-3xl font-bold text-[#63131B] sm:text-4xl">
           Restaurant Overview

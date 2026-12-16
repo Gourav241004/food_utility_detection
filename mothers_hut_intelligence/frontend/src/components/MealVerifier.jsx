@@ -16,7 +16,7 @@ import {
   StopCircle,
   ScanLine,
 } from 'lucide-react'
-import { apiUrl } from '../api'
+import { fetchApiJson } from '../api'
 
 const SATISFACTION_BADGE = {
   satisfied: {
@@ -120,15 +120,13 @@ export default function MealVerifier({ onScanComplete }) {
 
         setLoading(true)
         try {
-          const res = await fetch(
-            apiUrl(`/api/analyze/image?record_metrics=${recordMetrics}`),
+          const data = await fetchApiJson(
+            `/api/analyze/image?record_metrics=${recordMetrics}`,
             {
               method: 'POST',
               body: formData,
             }
           )
-          const data = await res.json()
-          if (!res.ok) throw new Error(data.detail || 'Webcam scan failed')
           setResult(data)
           if (recordMetrics && onScanComplete) onScanComplete()
         } catch (err) {
@@ -152,12 +150,10 @@ export default function MealVerifier({ onScanComplete }) {
     formData.append('file', file)
 
     try {
-      const res = await fetch(apiUrl('/api/analyze/image?record_metrics=true'), {
+      const data = await fetchApiJson('/api/analyze/image?record_metrics=true', {
         method: 'POST',
         body: formData,
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.detail || 'Image analysis failed')
       setResult(data)
       if (onScanComplete) onScanComplete()
     } catch (err) {
@@ -177,12 +173,10 @@ export default function MealVerifier({ onScanComplete }) {
     formData.append('file', file)
 
     try {
-      const res = await fetch(apiUrl('/api/analyze/video'), {
+      const data = await fetchApiJson('/api/analyze/video', {
         method: 'POST',
         body: formData,
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.detail || 'Video analysis failed')
       setResult(data)
       if (onScanComplete) onScanComplete()
     } catch (err) {
@@ -197,13 +191,11 @@ export default function MealVerifier({ onScanComplete }) {
     setPreviewUrl(null)
     setLoading(true)
     try {
-      const res = await fetch(apiUrl('/api/analyze/scenario'), {
+      const data = await fetchApiJson('/api/analyze/scenario', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ scenario }),
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.detail || 'Scenario test failed')
       setResult(data)
     } catch (err) {
       setError(err.message)

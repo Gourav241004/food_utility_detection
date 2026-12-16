@@ -4,22 +4,19 @@ import SidebarDrawer from './components/SidebarDrawer'
 import MealVerifier from './components/MealVerifier'
 import RestaurantOverview from './components/RestaurantOverview'
 import WelcomePage from './components/WelcomePage'
-import { apiUrl } from './api'
+import { fetchApiJson } from './api'
 
 export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('welcome')
-  const [visionOnline, setVisionOnline] = useState(true)
+  const [visionOnline, setVisionOnline] = useState(false)
   const [overviewData, setOverviewData] = useState(null)
 
   const fetchOverview = async () => {
     try {
-      const res = await fetch(apiUrl('/api/overview'))
-      if (res.ok) {
-        const data = await res.json()
-        setOverviewData(data)
-        setVisionOnline(true)
-      }
+      const data = await fetchApiJson('/api/overview')
+      setOverviewData(data)
+      setVisionOnline(true)
     } catch {
       setVisionOnline(false)
     }
@@ -31,12 +28,10 @@ export default function App() {
 
   const handleResolveAlert = async (alertId) => {
     try {
-      const res = await fetch(apiUrl(`/api/alerts/${alertId}/resolve`), {
+      await fetchApiJson(`/api/alerts/${alertId}/resolve`, {
         method: 'POST',
       })
-      if (res.ok) {
-        fetchOverview()
-      }
+      fetchOverview()
     } catch (err) {
       console.error(err)
     }

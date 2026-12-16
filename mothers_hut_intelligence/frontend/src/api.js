@@ -37,7 +37,9 @@ export async function fetchApiJson(path, options) {
   }
 
   if (!body) {
-    throw new Error('Backend returned an empty response.')
+    throw new Error(
+      `Backend returned an empty response (HTTP ${response.status}). Verify the backend service and VITE_API_URL.`
+    )
   }
 
   return data

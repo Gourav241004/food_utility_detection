@@ -1,5 +1,5 @@
 import React from 'react'
-import { Menu, UtensilsCrossed, CheckCircle2 } from 'lucide-react'
+import { Menu, UtensilsCrossed, CheckCircle2, CircleAlert } from 'lucide-react'
 
 export default function TopHeader({ onOpenMenu, visionOnline }) {
   return (
@@ -31,8 +31,18 @@ export default function TopHeader({ onOpenMenu, visionOnline }) {
 
         {/* Right: Vision Online Pill + Avatar */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 rounded-full border border-[#D4ECE0] bg-[#EFFAF4] px-2.5 py-1.5 text-[10px] font-medium text-[#15803D] sm:px-3.5 sm:text-xs">
-            <CheckCircle2 className="h-3.5 w-3.5" />
+          <div
+            className={`flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-[10px] font-medium sm:px-3.5 sm:text-xs ${
+              visionOnline
+                ? 'border-[#D4ECE0] bg-[#EFFAF4] text-[#15803D]'
+                : 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]'
+            }`}
+          >
+            {visionOnline ? (
+              <CheckCircle2 className="h-3.5 w-3.5" />
+            ) : (
+              <CircleAlert className="h-3.5 w-3.5" />
+            )}
             <span>{visionOnline ? 'Vision Online' : 'Backend Offline'}</span>
           </div>
 
